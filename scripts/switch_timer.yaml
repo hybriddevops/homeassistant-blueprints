@@ -23,12 +23,10 @@ fields:
         max: 1440
 
 sequence:
-  - variables:
-      switch_entity: !input target_switch
   - action: homeassistant.turn_on
     target:
-      entity_id: "{{ switch_entity }}"
+      entity_id: !input target_switch
   - delay: "{{ (minutes | float * 60) | int }}"
   - action: homeassistant.turn_off
     target:
-      entity_id: "{{ switch_entity }}"
+      entity_id: !input target_switch
